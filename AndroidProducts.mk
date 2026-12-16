@@ -14,9 +14,9 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    device/samsung/milletlte/evolution_milletlte.mk
+    device/samsung/milletlte/milletlte.mk
 
 COMMON_LUNCH_CHOICES := \
-    evolution_milletlte-user \
-    evolution_milletlte-userdebug \
-    evolution_milletlte-eng
+    milletlte-user \
+    milletlte-userdebug \
+    milletlte-eng
