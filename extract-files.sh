@@ -15,10 +15,9 @@ export VENDOR=samsung
 function blob_fixup() {
     case "${1}" in
         vendor/lib/libsec-ril.*)
-            "${PATCHELF}" --replace-needed libcutils.so libcutils-v29.so \
-                --replace-needed libprotobuf-cpp-full.so libprotobuf-cpp-full-v23.so \
-                --replace-needed libprotobuf-cpp-haxx.so libprotobuf-cpp-full-v23.so \
-                "${2}"
+            # Android 10 (API 29) still ships strdup8to16 in libcutils.so,
+            # so no soname rewriting is needed here (unlike android-11 ports
+            # which must target libcutils-v29.so / libprotobuf-cpp-full-v23.so).
             ;;
     esac
 }
