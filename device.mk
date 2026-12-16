@@ -22,7 +22,7 @@ PRODUCT_PACKAGES += \
     android.hardware.ir@1.0-service.samsung
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += device/samsung/milletwifi/overlay
+DEVICE_PACKAGE_OVERLAYS += device/samsung/milletlte/overlay
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -33,7 +33,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Get non-open-source specific aspects
-$(call inherit-product, vendor/samsung/milletwifi/milletwifi-vendor.mk)
+$(call inherit-product, vendor/samsung/milletlte/milletlte-vendor.mk)
 
 # common millet
-$(call inherit-product, device/samsung/milletwifi-common/millet.mk)
+$(call inherit-product, device/samsung/milletlte-common/millet.mk)

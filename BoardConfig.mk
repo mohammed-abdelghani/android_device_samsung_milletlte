@@ -13,21 +13,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# inherit from common milletwifi
-include device/samsung/milletwifi-common/BoardConfigCommon.mk
+# inherit from common milletlte
+include device/samsung/milletlte-common/BoardConfigCommon.mk
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := millet,milletwifi,milletwifiue
+TARGET_OTA_ASSERT_DEVICE := milletlte,milletltexx
 
 # HIDL
-DEVICE_MANIFEST_FILE += device/samsung/milletwifi/manifest.xml
+DEVICE_MANIFEST_FILE += device/samsung/milletlte/manifest.xml
 
 # Kernel
-TARGET_KERNEL_CONFIG := evolution_milletwifi_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := evolution_milletwifi_recovery_defconfig
+TARGET_KERNEL_CONFIG := evolution_milletlte_defconfig
+TARGET_KERNEL_RECOVERY_CONFIG := evolution_milletlte_recovery_defconfig
+
+# Radio/RIL
+include $(COMMON_PATH)/radio/single/board.mk
 
 # SELinux
-include device/samsung/milletwifi/sepolicy/sepolicy.mk
+include device/samsung/milletlte/sepolicy/sepolicy.mk
 
 # inherit from the proprietary version
-include vendor/samsung/milletwifi/BoardConfigVendor.mk
+include vendor/samsung/milletlte/BoardConfigVendor.mk

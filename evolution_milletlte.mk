@@ -18,11 +18,11 @@
 
 
 # Inherit the Evolution X common configuration (provided by vendor/evolution in the Evolution X tree).
-$(call inherit-product, vendor/evolution/config/common_full_tablet_wifionly.mk)
+$(call inherit-product, vendor/evolution/config/common_full_tablet.mk)
 
-$(call inherit-product, device/samsung/milletwifi/full_milletwifi.mk)
+$(call inherit-product, device/samsung/milletlte/full_milletlte.mk)
 
-PRODUCT_DEVICE := milletwifi
-PRODUCT_NAME := evolution_milletwifi
+PRODUCT_DEVICE := milletlte
+PRODUCT_NAME := evolution_milletlte
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung

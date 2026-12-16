@@ -8,9 +8,20 @@
 
 set -e
 
-export DEVICE=milletwifi
-export DEVICE_COMMON=milletwifi-common
+export DEVICE=milletlte
+export DEVICE_COMMON=milletlte-common
 export VENDOR=samsung
+
+function blob_fixup() {
+    case "${1}" in
+        vendor/lib/libsec-ril.*)
+            "${PATCHELF}" --replace-needed libcutils.so libcutils-v29.so \
+                --replace-needed libprotobuf-cpp-full.so libprotobuf-cpp-full-v23.so \
+                --replace-needed libprotobuf-cpp-haxx.so libprotobuf-cpp-full-v23.so \
+                "${2}"
+            ;;
+    esac
+}
 
 # Load extract_utils and do some sanity checks
 MY_DIR="${BASH_SOURCE%/*}"
@@ -44,7 +55,7 @@ export SRC
 
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false
 
-for BLOB_LIST in "${MY_DIR}"/device-proprietary-files.txt; do
+for BLOB_LIST in "${MY_DIR}"/device-proprietary-files*.txt; do
     extract "${BLOB_LIST}" "${SRC}"
 done
 

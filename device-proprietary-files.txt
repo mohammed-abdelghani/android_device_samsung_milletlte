@@ -1,1 +1,11 @@
-# No Blobs
+# Radio - Samsung RIL (milletlte / SM-T335)
+lib/libsec-ril.so:vendor/lib/libsec-ril.so
+
+# DIAG-Samsung-Modem
+etc/Diag.cfg:vendor/etc/Diag.cfg
+etc/Diag_audio.cfg:vendor/etc/Diag_audio.cfg
+etc/Diag_gps.cfg:vendor/etc/Diag_gps.cfg
+etc/Diag_volte.cfg:vendor/etc/Diag_volte.cfg
+etc/Diag_zero.cfg:vendor/etc/Diag_zero.cfg
+etc/plmn_se13.bin:vendor/etc/plmn_se13.bin
+etc/srm.bin:vendor/etc/srm.bin
