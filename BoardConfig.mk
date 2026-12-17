@@ -23,8 +23,8 @@ TARGET_OTA_ASSERT_DEVICE := milletlte,milletltexx
 DEVICE_MANIFEST_FILE += device/samsung/milletlte/manifest.xml
 
 # Kernel
-TARGET_KERNEL_CONFIG := evolution_milletlte_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := evolution_milletlte_recovery_defconfig
+TARGET_KERNEL_CONFIG := crdroid_milletlte_defconfig
+TARGET_KERNEL_RECOVERY_CONFIG := crdroid_milletlte_recovery_defconfig
 
 # Radio/RIL
 include $(COMMON_PATH)/radio/single/board.mk
