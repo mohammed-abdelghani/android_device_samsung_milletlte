@@ -46,7 +46,7 @@ Same helper requirements as `extract-files.sh`; it writes the `device.mk`/`Board
 
 ## Building the image
 
-The product targets are `evolution_milletlte-user`, `evolution_milletlte-userdebug`, and `evolution_milletlte-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
+The product targets are `lineage_milletlte-user`, `lineage_milletlte-userdebug`, and `lineage_milletlte-eng` (registered in `AndroidProducts.mk`). Select one with `lunch`/`breakfast` and build with `m` following the standard Android build flow; see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete synced tree and extracted blobs.
 
 ## Verifying this repository alone
 
@@ -115,7 +115,7 @@ vendor/samsung/milletlte-common/   <- تُولَّد عبر سكربتات ال�
 
 ## بناء الصورة
 
-أهداف المنتج هي `evolution_milletlte-user` و`evolution_milletlte-userdebug` و`evolution_milletlte-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
+أهداف المنتج هي `lineage_milletlte-user` و`lineage_milletlte-userdebug` و`lineage_milletlte-eng` (مسجّلة في `AndroidProducts.mk`). اختر أحدها عبر `lunch`/`breakfast` وابنِ بـ `m` وفق تدفق بناء أندرويد القياسي؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب الشجرة المتزامَنة كاملة والـ blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
