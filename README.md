@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Device tree for the Samsung Galaxy Tab 4 8.0 LTE (milletlte) running Pixel Experience 11.
+Device tree for the Samsung Galaxy Tab 4 8.0 LTE (milletlte) running Pixel Experience Plus.
 
 [العربية](#arabic)
 
@@ -13,14 +13,14 @@ Device tree for the Samsung Galaxy Tab 4 8.0 LTE (milletlte) running Pixel Exper
 
 ## Overview
 
-This repository is the Pixel Experience 11 (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 LTE, internally named `milletlte` (model SM-T335, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `aosp_milletlte` target inside a synced Pixel Experience 11 source tree.
+This repository is the Pixel Experience Plus (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 LTE, internally named `milletlte` (model SM-T335, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build an `aosp_milletlte` target inside a synced Pixel Experience Plus source tree.
 
 The tree is intentionally narrow: it supports only the LTE tablet variant. Telephony, SMS and voice-call features are enabled in the device overlays for the LTE variant, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletlte-common` and `android_vendor_samsung_milletlte` repositories rather than this repository.
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a Pixel Experience 11 source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
-- Not verified: a full image build (requires a complete Pixel Experience 11 source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
+- Verified in this repository: file contents, script syntax (`bash -n`), and the failure mode of the helper scripts when run outside a Pixel Experience Plus source tree (`./setup-makefiles.sh` exits 1 with "Unable to find helper script").
+- Not verified: a full image build (requires a complete Pixel Experience Plus source tree plus extracted vendor blobs) and any on-device boot or functionality test. No hardware was attached or modified during documentation.
 
 ## Features
 
@@ -52,17 +52,17 @@ This repository sits in the device-tree layer of the build: it describes the pro
 
 ## Getting started
 
-Prerequisites: a synced Pixel Experience 11 source tree, this repository at `device/samsung/milletlte`, the companion tree at `device/samsung/milletlte-common`, and the vendor repositories at `vendor/samsung/milletlte*` produced by blob extraction.
+Prerequisites: a synced Pixel Experience Plus source tree, this repository at `device/samsung/milletlte`, the companion tree at `device/samsung/milletlte-common`, and the vendor repositories at `vendor/samsung/milletlte*` produced by blob extraction.
 
 The repository provides two scripts that are meant to run from inside the source tree:
 
 ```bash
-# From device/samsung/milletlte inside the Pixel Experience 11 tree:
+# From device/samsung/milletlte inside the Pixel Experience Plus tree:
 ./extract-files.sh            # pulls blobs from a connected device via adb, or pass an expanded ROM path
 ./setup-makefiles.sh          # regenerates vendor makefiles without extracting blobs
 ```
 
-Both scripts require `tools/extract-utils/extract_utils.sh` from the Pixel Experience 11 tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+Both scripts require `tools/extract-utils/extract_utils.sh` from the Pixel Experience Plus tree; run outside the tree they exit with status 1 and the message `Unable to find helper script`. The full image build itself was not executed in this repository; the standard Android build flow is described in the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
@@ -71,10 +71,10 @@ android_device_samsung_milletlte/
 ├── AndroidProducts.mk        # lunch target choices (aosp_milletlte-user/-userdebug/-eng)
 ├── BoardConfig.mk            # kernel config names, SELinux include, OTA assert devices
 ├── device.mk                 # product packages, overlays, permissions, vendor inherit
-├── aosp_milletlte.mk     # Pixel Experience 11 product definition (PRODUCT_NAME/DEVICE)
+├── aosp_milletlte.mk     # Pixel Experience Plus product definition (PRODUCT_NAME/DEVICE)
 ├── full_milletlte.mk        # full product definition (PRODUCT_MODEL SM-T335)
 ├── manifest.xml              # HIDL manifest: android.hardware.ir 1.0
-├── device-proprietary-files.txt  # blob list for this tree ("# No Blobs")
+├── device-proprietary-files.txt  # blob list for this tree (Samsung RIL libs + Diag configs)
 ├── extract-files.sh          # blob extraction entry point (chains to milletlte-common)
 ├── setup-makefiles.sh        # vendor makefile generation entry point
 ├── sepolicy/                 # SELinux policy additions for the IR service
@@ -102,7 +102,7 @@ Unlocking the bootloader, flashing images, or running `extract-files.sh` against
 
 | Document | Description |
 | -------- | ----------- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the Pixel Experience 11 build |
+| [docs/01-architecture.md](docs/01-architecture.md) | Role of each repository component in the Pixel Experience Plus build |
 | [docs/03-building.md](docs/03-building.md) | Source-tree placement, blob extraction, and build entry points |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | Reference for BoardConfig, product makefiles, overlays, sepolicy, and manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | Unexecuted checklist for verifying the device on real hardware |
@@ -120,7 +120,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 ## Credits
 
-Pixel Experience 11 project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
+Pixel Experience Plus project and the CyanogenMod/AOSP heritage noted in file headers; Samsung for the device hardware.
 
 ---
 
@@ -130,20 +130,20 @@ Pixel Experience 11 project and the CyanogenMod/AOSP heritage noted in file head
 
 ## العربية
 
-شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 LTE (‏`milletlte`‏) تعمل بنظام Pixel Experience 11.
+شجرة أجهزة (Device Tree) لـ Samsung Galaxy Tab 4 8.0 LTE (‏`milletlte`‏) تعمل بنظام Pixel Experience Plus.
 
 [English](#english)
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة Pixel Experience 11 (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 LTE، واسمه الداخلي `milletlte` (الطراز SM-T335، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `aosp_milletlte` داخل شجرة مصدر Pixel Experience 11 متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة Pixel Experience Plus (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 LTE، واسمه الداخلي `milletlte` (الطراز SM-T335، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `aosp_milletlte` داخل شجرة مصدر Pixel Experience Plus متزامَنة (synced).
 
 الشجرة مخصصة للنسخة LTE من الجهاز اللوحي: مكالمات GSM والرسائل القصيرة (SMS) وبيانات الجوال مفعّلة في طبقات التراكب، ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة (proprietary blobs) من المستودعين المرافقين `android_device_samsung_milletlte-common` و`android_vendor_samsung_milletlte` وليس من هذا المستودع.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر Pixel Experience 11 (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
-- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر Pixel Experience 11 كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وسلوك فشل السكربتات المساعدة عند تشغيلها خارج شجرة مصدر Pixel Experience Plus (يخرج `./setup-makefiles.sh` بالرمز 1 مع الرسالة "Unable to find helper script").
+- لم يتم التحقق من: بناء صورة كاملة (يتطلب شجرة مصدر Pixel Experience Plus كاملة بالإضافة إلى ملفات المورد المستخرجة)، وأي اختبار إقلاع أو تشغيل على جهاز فعلي. لم يُوصَل أي عتاد ولم يُعدَّل أثناء كتابة الوثائق.
 
 ## المزايا
 
@@ -178,21 +178,21 @@ Pixel Experience 11 project and the CyanogenMod/AOSP heritage noted in file head
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ------------------------------ | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ من r00 إلى r05) | `arch/arm/configs/aosp_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ من r00 إلى r04) | `arch/arm/configs/aosp_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
-المتطلبات: شجرة مصدر Pixel Experience 11 متزامَنة، هذا المستودع في المسار `device/samsung/milletlte`، والشجرة المشتركة في `device/samsung/milletlte-common`، ومستودعات المورد في `vendor/samsung/milletlte*` الناتجة عن استخراج الملفات الثنائية.
+المتطلبات: شجرة مصدر Pixel Experience Plus متزامَنة، هذا المستودع في المسار `device/samsung/milletlte`، والشجرة المشتركة في `device/samsung/milletlte-common`، ومستودعات المورد في `vendor/samsung/milletlte*` الناتجة عن استخراج الملفات الثنائية.
 
 يوفّر المستودع سكربتين يُفترض تشغيلهما من داخل شجرة المصدر:
 
 ```bash
-# من داخل device/samsung/milletlte في شجرة Pixel Experience 11:
+# من داخل device/samsung/milletlte في شجرة Pixel Experience Plus:
 ./extract-files.sh            # يسحب الملفات الثنائية من جهاز متصل عبر adb، أو مرّر مسار ROM مفكوك الضغط
 ./setup-makefiles.sh          # يعيد توليد ملفات makefiles الخاصة بالمورد دون استخراج
 ```
 
-كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة Pixel Experience 11؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+كلا السكربتين يتطلبان `tools/extract-utils/extract_utils.sh` من شجرة Pixel Experience Plus؛ وعند تشغيلهما خارج الشجرة يخرجان بالرمز 1 والرسالة `Unable to find helper script`. لم يُنفَّذ بناء الصورة الكاملة في هذا المستودع؛ وتوجد وصفة بناء أندرويد القياسية في [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
@@ -201,10 +201,10 @@ android_device_samsung_milletlte/
 ├── AndroidProducts.mk        # خيارات هدف lunch (‏aosp_milletlte-user/-userdebug/-eng)
 ├── BoardConfig.mk            # أسماء defconfig للنواة، تضمين SELinux، أجهزة OTA
 ├── device.mk                 # حزم المنتج، التراكبات، الأذونات، وراثة المورد
-├── aosp_milletlte.mk     # تعريف منتج Pixel Experience 11 (‏PRODUCT_NAME/DEVICE)
+├── aosp_milletlte.mk     # تعريف منتج Pixel Experience Plus (‏PRODUCT_NAME/DEVICE)
 ├── full_milletlte.mk        # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T335)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.ir 1.0
-├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة ("# No Blobs")
+├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة (‏مكتبات RIL وتهيئات Diag)
 ├── extract-files.sh          # نقطة استخراج الملفات الثنائية (تتصل بـ milletlte-common)
 ├── setup-makefiles.sh        # نقطة توليد ملفات makefiles للمورد
 ├── sepolicy/                 # إضافات سياسة SELinux لخدمة IR
@@ -232,7 +232,7 @@ android_device_samsung_milletlte/
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء Pixel Experience 11 |
+| [docs/01-architecture.md](docs/01-architecture.md) | دور كل مكوّن في المستودع أثناء بناء Pixel Experience Plus |
 | [docs/03-building.md](docs/03-building.md) | مواضع شجرة المصدر، واستخراج الملفات الثنائية، ونقاط البناء |
 | [docs/06-device-tree-and-config-reference.md](docs/06-device-tree-and-config-reference.md) | مرجع BoardConfig وملفات تعريف المنتج والتراكبات وsepolicy والـ manifest |
 | [docs/09-hardware-bring-up.md](docs/09-hardware-bring-up.md) | قائمة تحقق غير منفَّذة للتحقق من الجهاز على عتاد حقيقي |
@@ -250,6 +250,6 @@ android_device_samsung_milletlte/
 
 ## الاعتمادات
 
-مشروع Pixel Experience 11 ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
+مشروع Pixel Experience Plus ونسب CyanogenMod/AOSP المدوّن في رؤوس الملفات؛ وSamsung لعتاد الجهاز.
 
 </div>
