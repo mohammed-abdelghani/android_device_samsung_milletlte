@@ -74,7 +74,7 @@ android_device_samsung_milletlte/
 ├── lineage_milletlte.mk     # /e/OS product definition (PRODUCT_NAME/DEVICE)
 ├── full_milletlte.mk        # full product definition (PRODUCT_MODEL SM-T335)
 ├── manifest.xml              # HIDL manifest: android.hardware.ir 1.0
-├── device-proprietary-files.txt  # blob list for this tree ("# No Blobs")
+├── device-proprietary-files.txt  # blob list for this tree (Samsung RIL libs + Diag configs)
 ├── extract-files.sh          # blob extraction entry point (chains to milletlte-common)
 ├── setup-makefiles.sh        # vendor makefile generation entry point
 ├── sepolicy/                 # SELinux policy additions for the IR service
@@ -136,7 +136,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 ## نظرة عامة
 
-هذا المستودع هو شجرة أجهزة /e/OS (أندرويد 11) للجهاز Samsung Galaxy Tab 4 8.0 LTE، واسمه الداخلي `milletlte` (الطراز SM-T335، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `lineage_milletlte` داخل شجرة مصدر /e/OS متزامَنة (synced).
+هذا المستودع هو شجرة أجهزة /e/OS (أندرويد 10) للجهاز Samsung Galaxy Tab 4 8.0 LTE، واسمه الداخلي `milletlte` (الطراز SM-T335، بمعالج Qualcomm Snapdragon 400 / MSM8226). ويوفّر ملف BoardConfig وملفات makefiles الخاصة بالمنتج وطبقات التراكب (overlays) وسياسة SELinux وملف HIDL الخاص بناقل الأشعة تحت الحمراء (IR blaster)، وكلها مطلوبة لبناء هدف `lineage_milletlte` داخل شجرة مصدر /e/OS متزامَنة (synced).
 
 الشجرة مخصصة للنسخة LTE من الجهاز اللوحي: مكالمات GSM والرسائل القصيرة (SMS) وبيانات الجوال مفعّلة في طبقات التراكب، ومن المتوقّع أن تأتي جميع الملفات الثنائية المملوكة (proprietary blobs) من المستودعين المرافقين `android_device_samsung_milletlte-common` و`android_vendor_samsung_milletlte` وليس من هذا المستودع.
 
@@ -178,7 +178,7 @@ The code in this repository is licensed under the Apache License 2.0; see [LICEN
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ------------------------------ | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ من r00 إلى r05) | `arch/arm/configs/lineage_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ من r00 إلى r04) | `arch/arm/configs/lineage_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
@@ -204,7 +204,7 @@ android_device_samsung_milletlte/
 ├── lineage_milletlte.mk     # تعريف منتج /e/OS (‏PRODUCT_NAME/DEVICE)
 ├── full_milletlte.mk        # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T335)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.ir 1.0
-├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة ("# No Blobs")
+├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة (‏مكتبات RIL وتهيئات Diag)
 ├── extract-files.sh          # نقطة استخراج الملفات الثنائية (تتصل بـ milletlte-common)
 ├── setup-makefiles.sh        # نقطة توليد ملفات makefiles للمورد
 ├── sepolicy/                 # إضافات سياسة SELinux لخدمة IR
