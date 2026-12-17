@@ -13,10 +13,10 @@ This document describes how the files in this repository participate in a Evolut
 
 | Path | Role |
 | ---- | ---- |
-| `AndroidProducts.mk` | Registers the lunch choices `evolution_milletlte-user`, `-userdebug`, and `-eng` through `COMMON_LUNCH_CHOICES`. |
+| `AndroidProducts.mk` | Registers the lunch choices `arrow_milletlte-user`, `-userdebug`, and `-eng` through `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | Board-level configuration: includes `device/samsung/milletlte-common/BoardConfigCommon.mk`, sets `TARGET_OTA_ASSERT_DEVICE`, selects kernel defconfigs, includes the local sepolicy, and inherits `vendor/samsung/milletlte/BoardConfigVendor.mk`. |
 | `device.mk` | Product contents: adds the IR HAL package and permission file, the device overlay, the Soong namespace, and inherits `vendor/samsung/milletlte/milletlte-vendor.mk` plus `device/samsung/milletlte-common/millet.mk`. |
-| `evolution_milletlte.mk` | Evolution X product definition: inherits `common_full_tablet.mk`, sets `PRODUCT_DEVICE := milletlte`, `PRODUCT_NAME := evolution_milletlte`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `arrow_milletlte.mk` | Evolution X product definition: inherits `common_full_tablet.mk`, sets `PRODUCT_DEVICE := milletlte`, `PRODUCT_NAME := arrow_milletlte`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletlte.mk` | Full product definition: inherits `full_base_telephony.mk` and `device.mk`, sets `PRODUCT_NAME := full_milletlte`, `PRODUCT_MODEL := SM-T335`. |
 | `manifest.xml` | HIDL manifest declaring `android.hardware.ir@1.0` version 1.0, interface `IConsumerIr`, instance `default`, transport `hwbinder`. Referenced from `BoardConfig.mk` via `DEVICE_MANIFEST_FILE`. |
 | `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree contains the comment `# No Blobs`. |
@@ -28,9 +28,9 @@ This document describes how the files in this repository participate in a Evolut
 
 ## Build flow
 
-1. The build system selects the product through `AndroidProducts.mk` (`evolution_milletlte`).
-2. `evolution_milletlte.mk` pulls in the tablet telephony common configuration and `full_milletlte.mk`.
-3. `BoardConfig.mk` supplies kernel defconfig names (`evolution_milletlte_defconfig`, `evolution_milletlte_recovery_defconfig`), SELinux policy paths, the HIDL manifest, and vendor board configuration produced earlier by `setup-makefiles.sh`.
+1. The build system selects the product through `AndroidProducts.mk` (`arrow_milletlte`).
+2. `arrow_milletlte.mk` pulls in the tablet telephony common configuration and `full_milletlte.mk`.
+3. `BoardConfig.mk` supplies kernel defconfig names (`arrow_milletlte_defconfig`, `arrow_milletlte_recovery_defconfig`), SELinux policy paths, the HIDL manifest, and vendor board configuration produced earlier by `setup-makefiles.sh`.
 4. `device.mk` assembles packages, overlays, permissions, and inherits the vendor makefiles that list the proprietary blobs.
 5. The kernel itself is built from `android_kernel_samsung_milletlte` through `AndroidKernel.mk`, which also appends the per-SKU DTBs to `zImage`.
 
@@ -56,10 +56,10 @@ This document describes how the files in this repository participate in a Evolut
 
 | المسار | الدور |
 | ------ | ----- |
-| `AndroidProducts.mk` | يسجّل خيارات lunch وهي `evolution_milletlte-user` و`-userdebug` و`-eng` عبر `COMMON_LUNCH_CHOICES`. |
+| `AndroidProducts.mk` | يسجّل خيارات lunch وهي `arrow_milletlte-user` و`-userdebug` و`-eng` عبر `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | تهيئة على مستوى اللوحة: يتضمّن `device/samsung/milletlte-common/BoardConfigCommon.mk`، ويضبط `TARGET_OTA_ASSERT_DEVICE`، ويختار defconfig النواة، ويتضمّن sepolicy المحلي، ويرث `vendor/samsung/milletlte/BoardConfigVendor.mk`. |
 | `device.mk` | محتويات المنتج: يضيف حزمة IR HAL وملف الإذن، وتراكب الجهاز، ونطاق Soong، ويرث `vendor/samsung/milletlte/milletlte-vendor.mk` و`device/samsung/milletlte-common/millet.mk`. |
-| `evolution_milletlte.mk` | تعريف منتج Evolution X: يرث `common_full_tablet.mk`، ويضبط `PRODUCT_DEVICE := milletlte` و`PRODUCT_NAME := evolution_milletlte` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `arrow_milletlte.mk` | تعريف منتج Evolution X: يرث `common_full_tablet.mk`، ويضبط `PRODUCT_DEVICE := milletlte` و`PRODUCT_NAME := arrow_milletlte` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletlte.mk` | تعريف المنتج الكامل: يرث `full_base_telephony.mk` و`device.mk`، ويضبط `PRODUCT_NAME := full_milletlte` و`PRODUCT_MODEL := SM-T335`. |
 | `manifest.xml` | بيان HIDL يصرّح عن `android.hardware.ir@1.0` بالإصدار 1.0 والواجهة `IConsumerIr` والنسخة `default` وناقل `hwbinder`. يُشار إليه من `BoardConfig.mk` عبر `DEVICE_MANIFEST_FILE`. |
 | `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ وتحتوي هذه الشجرة على التعليق `# No Blobs` فقط. |
@@ -71,9 +71,9 @@ This document describes how the files in this repository participate in a Evolut
 
 ## تدفق البناء
 
-1. يختار نظام البناء المنتج عبر `AndroidProducts.mk` (`evolution_milletlte`).
-2. يسحب `evolution_milletlte.mk` تهيئة اللوحي للهاتفية المشتركة و`full_milletlte.mk`.
-3. يوفّر `BoardConfig.mk` أسماء defconfig للنواة (`evolution_milletlte_defconfig` و`evolution_milletlte_recovery_defconfig`)، ومسارات سياسة SELinux، وملف HIDL، وتهيئة بورد المورد المولّدة سابقًا عبر `setup-makefiles.sh`.
+1. يختار نظام البناء المنتج عبر `AndroidProducts.mk` (`arrow_milletlte`).
+2. يسحب `arrow_milletlte.mk` تهيئة اللوحي للهاتفية المشتركة و`full_milletlte.mk`.
+3. يوفّر `BoardConfig.mk` أسماء defconfig للنواة (`arrow_milletlte_defconfig` و`arrow_milletlte_recovery_defconfig`)، ومسارات سياسة SELinux، وملف HIDL، وتهيئة بورد المورد المولّدة سابقًا عبر `setup-makefiles.sh`.
 4. يجمع `device.mk` الحزم والتراكبات والأذونات ويرث ملفات makefiles الخاصة بالمورد التي تسرد الملفات الثنائية المملوكة.
 5. تُبنى النواة نفسها من `android_kernel_samsung_milletlte` عبر `AndroidKernel.mk` الذي يلحق أيضًا ملفات DTB لكل SKU إلى `zImage`.
 
