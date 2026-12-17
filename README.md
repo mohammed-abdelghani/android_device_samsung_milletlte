@@ -13,7 +13,7 @@ Device tree for the Samsung Galaxy Tab 4 8.0 LTE (milletlte) running Evolution X
 
 ## Overview
 
-This repository is the Evolution X (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 LTE, internally named `milletlte` (model SM-T335, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `evolution_milletlte` target inside a synced Evolution X source tree.
+This repository is the Evolution X (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 LTE, internally named `milletlte` (model SM-T335, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build an `evolution_milletlte` target inside a synced Evolution X source tree.
 
 The tree is intentionally narrow: it supports only the LTE tablet variant. Telephony, SMS and voice-call features are enabled in the device overlays for the LTE variant, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletlte-common` and `android_vendor_samsung_milletlte` repositories rather than this repository.
 
