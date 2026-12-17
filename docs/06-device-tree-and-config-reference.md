@@ -10,7 +10,7 @@
 | Setting | Value | Purpose |
 | ------- | ----- | ------- |
 | `include device/samsung/milletlte-common/BoardConfigCommon.mk` | — | Shared board configuration for the millet family (display, battery, etc.). |
-| `TARGET_OTA_ASSERT_DEVICE` | `millet,milletlte,milletlteue` | Board names accepted by OTA package assertions. |
+| `TARGET_OTA_ASSERT_DEVICE` | `milletlte,milletltexx` | Board names accepted by OTA package assertions. |
 | `DEVICE_MANIFEST_FILE` | `device/samsung/milletlte/manifest.xml` | Adds the IR HIDL manifest to the build. |
 | `TARGET_KERNEL_CONFIG` | `evolution_milletlte_defconfig` | defconfig used for the normal kernel image; must exist in the kernel repository's `arch/arm/configs/`. |
 | `TARGET_KERNEL_RECOVERY_CONFIG` | `evolution_milletlte_recovery_defconfig` | defconfig used for the recovery kernel image. |
@@ -19,8 +19,8 @@
 
 ## Product makefiles
 
-- `AndroidProducts.mk` — defines `PRODUCT_MAKEFILES` pointing at `device/samsung/milletlte/evolution_milletlte.mk` and `COMMON_LUNCH_CHOICES` for the three build variants.
-- `evolution_milletlte.mk` — sets `PRODUCT_DEVICE`, `PRODUCT_NAME`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
+- `AndroidProducts.mk` — defines `PRODUCT_MAKEFILES` pointing at `device/samsung/milletlte/milletlte.mk` and `COMMON_LUNCH_CHOICES` for the three build variants.
+- `milletlte.mk` — sets `PRODUCT_DEVICE`, `PRODUCT_NAME`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
 - `full_milletlte.mk` — sets `PRODUCT_NAME := full_milletlte`, `PRODUCT_DEVICE := milletlte`, `PRODUCT_BRAND/PRODUCT_MANUFACTURER := samsung`, `PRODUCT_MODEL := SM-T335`.
 - `device.mk` — packages and features: IR HAL service package, `android.hardware.consumerir.xml` permission file copied to vendor `etc/permissions`, the device overlay path, Soong namespace, and inheritance of vendor and common makefiles.
 
@@ -43,7 +43,7 @@
 
 ## Blob lists
 
-`device-proprietary-files.txt` contains only the comment `# No Blobs`; this tree contributes no files to the vendor partition. Blob definitions live in `android_device_samsung_milletlte-common` and the vendor repositories.
+`device-proprietary-files.txt` lists the Samsung RIL libraries (`libsec-ril.so`, `libsecril-client.so`, `libreference-ril.so`, `libsecnativefeature.so`) and Diag configuration files that this tree extracts into the vendor partition. The remaining common blobs are defined in `android_device_samsung_milletlte-common`.
 
 ---
 
@@ -58,7 +58,7 @@
 | الإعداد | القيمة | الغرض |
 | ------- | ------ | ----- |
 | `include device/samsung/milletlte-common/BoardConfigCommon.mk` | — | تهيئة اللوحة المشتركة لعائلة millet (الشاشة، البطارية، وغيرها). |
-| `TARGET_OTA_ASSERT_DEVICE` | `millet,milletlte,milletlteue` | أسماء اللوحات المقبولة في تحقق حزم OTA. |
+| `TARGET_OTA_ASSERT_DEVICE` | `milletlte,milletltexx` | أسماء اللوحات المقبولة في تحقق حزم OTA. |
 | `DEVICE_MANIFEST_FILE` | `device/samsung/milletlte/manifest.xml` | يضيف بيان HIDL الخاص بـ IR إلى البناء. |
 | `TARGET_KERNEL_CONFIG` | `evolution_milletlte_defconfig` | defconfig المستخدم لصورة النواة العادية؛ يجب أن يوجد في `arch/arm/configs/` بمستودع النواة. |
 | `TARGET_KERNEL_RECOVERY_CONFIG` | `evolution_milletlte_recovery_defconfig` | defconfig المستخدم لصورة نواة الاسترداد (recovery). |
@@ -67,8 +67,8 @@
 
 ## ملفات تعريف المنتج
 
-- `AndroidProducts.mk` — يعرّف `PRODUCT_MAKEFILES` المشير إلى `device/samsung/milletlte/evolution_milletlte.mk` و`COMMON_LUNCH_CHOICES` لمتغيرات البناء الثلاث.
-- `evolution_milletlte.mk` — يضبط `PRODUCT_DEVICE` و`PRODUCT_NAME` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
+- `AndroidProducts.mk` — يعرّف `PRODUCT_MAKEFILES` المشير إلى `device/samsung/milletlte/milletlte.mk` و`COMMON_LUNCH_CHOICES` لمتغيرات البناء الثلاث.
+- `milletlte.mk` — يضبط `PRODUCT_DEVICE` و`PRODUCT_NAME` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`.
 - `full_milletlte.mk` — يضبط `PRODUCT_NAME := full_milletlte` و`PRODUCT_DEVICE := milletlte` و`PRODUCT_BRAND/PRODUCT_MANUFACTURER := samsung` و`PRODUCT_MODEL := SM-T335`.
 - `device.mk` — الحزم والميزات: حزمة خدمة IR HAL، وملف إذن `android.hardware.consumerir.xml` يُنسخ إلى `etc/permissions` في partition المورد، ومسار تراكب الجهاز، ونطاق Soong، ووراثة ملفات makefiles المورد والمشتركة.
 
@@ -91,6 +91,6 @@
 
 ## قوائم blobs
 
-يحتوي `device-proprietary-files.txt` على التعليق `# No Blobs` فقط؛ هذه الشجرة لا تسهم بأي ملفات في قسم المورد. وتعريفات blobs توجد في `android_device_samsung_milletlte-common` ومستودعات المورد.
+تسرد `device-proprietary-files.txt` مكتبات Samsung RIL ‏(`libsec-ril.so` و`libsecril-client.so` و`libreference-ril.so` و`libsecnativefeature.so`) وملفات تهيئة Diag التي تستخرجها هذه الشجرة إلى قسم المورد. أما blobs المشتركة الباقية فمعرّفة في `android_device_samsung_milletlte-common`.
 
 </div>
