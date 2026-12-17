@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this repository participate in a Evolution X build for `milletlte`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
+This document describes how the files in this repository participate in an Evolution X build for `milletlte`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
 
 ## Repository components
 
@@ -19,7 +19,7 @@ This document describes how the files in this repository participate in a Evolut
 | `evolution_milletlte.mk` | Evolution X product definition: inherits `common_full_tablet.mk`, sets `PRODUCT_DEVICE := milletlte`, `PRODUCT_NAME := evolution_milletlte`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletlte.mk` | Full product definition: inherits `full_base_telephony.mk` and `device.mk`, sets `PRODUCT_NAME := full_milletlte`, `PRODUCT_MODEL := SM-T335`. |
 | `manifest.xml` | HIDL manifest declaring `android.hardware.ir@1.0` version 1.0, interface `IConsumerIr`, instance `default`, transport `hwbinder`. Referenced from `BoardConfig.mk` via `DEVICE_MANIFEST_FILE`. |
-| `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree contains the comment `# No Blobs`. |
+| `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree lists the Samsung RIL libraries and Diag configuration files. |
 | `extract-files.sh` | Extraction entry point: sources `tools/extract-utils/extract_utils.sh`, accepts an optional expanded-ROM path or defaults to `adb`, runs `extract` for this tree's blob lists, then chains to `vendor/samsung/milletlte-common/extract-files.sh` and finally `setup-makefiles.sh`. |
 | `setup-makefiles.sh` | Makefile-generation entry point: same helper and chaining, calls `write_makefiles` for each `device-proprietary-files*.txt`. |
 | `sepolicy/` | `sepolicy.mk` adds `device/samsung/milletlte/sepolicy/common` to `BOARD_SEPOLICY_DIRS`; `file_contexts` labels the IR service executable; `hal_ir_default.te` permits writes to `sysfs_sec_ir`. |
@@ -62,7 +62,7 @@ This document describes how the files in this repository participate in a Evolut
 | `evolution_milletlte.mk` | تعريف منتج Evolution X: يرث `common_full_tablet.mk`، ويضبط `PRODUCT_DEVICE := milletlte` و`PRODUCT_NAME := evolution_milletlte` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletlte.mk` | تعريف المنتج الكامل: يرث `full_base_telephony.mk` و`device.mk`، ويضبط `PRODUCT_NAME := full_milletlte` و`PRODUCT_MODEL := SM-T335`. |
 | `manifest.xml` | بيان HIDL يصرّح عن `android.hardware.ir@1.0` بالإصدار 1.0 والواجهة `IConsumerIr` والنسخة `default` وناقل `hwbinder`. يُشار إليه من `BoardConfig.mk` عبر `DEVICE_MANIFEST_FILE`. |
-| `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ وتحتوي هذه الشجرة على التعليق `# No Blobs` فقط. |
+| `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ وتسرد هذه الشجرة مكتبات Samsung RIL وملفات تهيئة Diag. |
 | `extract-files.sh` | نقطة الاستخراج: تستدعي `tools/extract-utils/extract_utils.sh`، وتقبل مسار ROM مفكوكًا اختياريًا أو تعتمد `adb`، وتشغّل `extract` لقوائم blobs هذه الشجرة، ثم تتصل بـ `vendor/samsung/milletlte-common/extract-files.sh` وأخيرًا `setup-makefiles.sh`. |
 | `setup-makefiles.sh` | نقطة توليد ملفات makefiles: نفس الأداة المساعدة ونفس التسلسل، ويستدعي `write_makefiles` لكل ملف `device-proprietary-files*.txt`. |
 | `sepolicy/` | يضيف `sepolicy.mk` المسار `device/samsung/milletlte/sepolicy/common` إلى `BOARD_SEPOLICY_DIRS`؛ ويضع `file_contexts` تسمية لملف تنفيذ خدمة IR؛ ويسمح `hal_ir_default.te` بالكتابة على `sysfs_sec_ir`. |

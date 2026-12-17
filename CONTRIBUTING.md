@@ -11,7 +11,7 @@ This repository is hosted on GitHub. Submit changes as pull requests against the
 
 ## Change guidelines
 
-- Keep the tree Wi-Fi-only: do not re-enable telephony features removed by the overlays without a corresponding device reason.
+- Keep the tree LTE-focused: telephony, SMS, and mobile-data features are intentional for this LTE variant; do not remove them without a corresponding device reason.
 - Board-level settings belong in `BoardConfig.mk`; product contents in `device.mk` and the `evolution_milletlte.mk`/`full_milletlte.mk` pair; resources in `overlay/`; SELinux rules in `sepolicy/`.
 - Do not commit generated vendor files or proprietary blobs; they are produced by `extract-files.sh`/`setup-makefiles.sh` under `vendor/`.
 - Match the existing file-header license convention (Apache-2.0) on new files.
@@ -35,7 +35,7 @@ Follow the existing history style: short imperative subjects such as `device: se
 
 ## إرشادات التغيير
 
-- حافظ على كون الشجرة Wi-Fi فقط: لا تُعد تفعيل ميزات الهاتف التي أزالتها طبقات التراكب دون سبب جهاز واضح.
+- حافظ على تركيز الشجرة على LTE: ميزات الهاتف والرسائل القصيرة وبيانات الجوال مقصودة في نسخة LTE هذه؛ لا تُزلها دون سبب جهاز واضح.
 - إعدادات اللوحة تكون في `BoardConfig.mk`؛ ومحتويات المنتج في `device.mk` وملفي `evolution_milletlte.mk`/`full_milletlte.mk`؛ والموارد في `overlay/`؛ وقواعد SELinux في `sepolicy/`.
 - لا تُودِع ملفات المورد المولّدة أو الملفات الثنائية المملوكة؛ فهي تُنتَج عبر `extract-files.sh`/`setup-makefiles.sh` تحت `vendor/`.
 - اتبع اصطلاح رؤوس التراخيص القائم (Apache-2.0) في الملفات الجديدة.
