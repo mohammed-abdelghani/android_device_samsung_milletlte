@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Evolution X (Android 10) source tree.
+- A synced Evolution X (Android 11) source tree.
 - This repository checked out at `device/samsung/milletlte`.
 - The companion repositories: `device/samsung/milletlte-common`, `android_kernel_samsung_milletlte` at `kernel/`, and the manifest repository wiring the rest.
 - An ARM cross toolchain for the kernel build (the kernel repository documents `arm-linux-androideabi-4.9`).
@@ -34,7 +34,7 @@ Run from `device/samsung/milletlte` inside the source tree:
 ./extract-files.sh /path/to/expanded/rom   # or point at an expanded ROM directory
 ```
 
-The script sources `tools/extract-utils/extract_utils.sh` from the Evolution X tree, extracts this tree's blob lists (currently none), delegates to the `milletlte-common` extractor, and finishes by regenerating vendor makefiles. When run outside a Evolution X tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
+The script sources `tools/extract-utils/extract_utils.sh` from the Evolution X tree, extracts this tree's blob list (Samsung RIL libraries and Diag configuration files), delegates to the `milletlte-common` extractor, and finishes by regenerating vendor makefiles. When run outside an Evolution X tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
 
 ## Generating vendor makefiles without a device
 
@@ -103,7 +103,7 @@ vendor/samsung/milletlte-common/   <- تُولَّد عبر سكربتات ال�
 ./extract-files.sh /path/to/expanded/rom   # أو وجّه إلى مجلد ROM مفكوك
 ```
 
-يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Evolution X، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `milletlte-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Evolution X يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
+يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Evolution X، ويستخرج قائمة blobs هذه الشجرة (‏مكتبات Samsung RIL وملفات تهيئة Diag)، ويفوّض إلى مستخرج `milletlte-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Evolution X يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
 
 ## توليد ملفات makefiles للمورد دون جهاز
 

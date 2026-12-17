@@ -47,7 +47,7 @@ If a UART adapter is attached to the tablet's service points, the kernel command
 
 ## Regression checks after changes
 
-- `adb shell getprop ro.build.fingerprint` should report a `evolution_milletlte` build.
+- `adb shell getprop ro.build.fingerprint` should report an `evolution_milletlte` build.
 - `adb shell getenforce` should report `Enforcing` unless permissive mode was intentionally set.
 - `adb shell dumpsys package android.hardware.consumerir` confirms the IR permission feature is declared.
 
