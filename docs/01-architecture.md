@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this repository participate in a Evolution X build for `milletlte`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
+This document describes how the files in this repository participate in an ArrowOS 11 build for `milletlte`. It covers only what is present in this repository; kernel and vendor-repository internals are documented in their own repositories.
 
 ## Repository components
 
@@ -16,10 +16,10 @@ This document describes how the files in this repository participate in a Evolut
 | `AndroidProducts.mk` | Registers the lunch choices `arrow_milletlte-user`, `-userdebug`, and `-eng` through `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | Board-level configuration: includes `device/samsung/milletlte-common/BoardConfigCommon.mk`, sets `TARGET_OTA_ASSERT_DEVICE`, selects kernel defconfigs, includes the local sepolicy, and inherits `vendor/samsung/milletlte/BoardConfigVendor.mk`. |
 | `device.mk` | Product contents: adds the IR HAL package and permission file, the device overlay, the Soong namespace, and inherits `vendor/samsung/milletlte/milletlte-vendor.mk` plus `device/samsung/milletlte-common/millet.mk`. |
-| `arrow_milletlte.mk` | Evolution X product definition: inherits `common_full_tablet.mk`, sets `PRODUCT_DEVICE := milletlte`, `PRODUCT_NAME := arrow_milletlte`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `arrow_milletlte.mk` | ArrowOS 11 product definition: inherits `common_full_tablet.mk`, sets `PRODUCT_DEVICE := milletlte`, `PRODUCT_NAME := arrow_milletlte`, and `PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletlte.mk` | Full product definition: inherits `full_base_telephony.mk` and `device.mk`, sets `PRODUCT_NAME := full_milletlte`, `PRODUCT_MODEL := SM-T335`. |
 | `manifest.xml` | HIDL manifest declaring `android.hardware.ir@1.0` version 1.0, interface `IConsumerIr`, instance `default`, transport `hwbinder`. Referenced from `BoardConfig.mk` via `DEVICE_MANIFEST_FILE`. |
-| `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree contains the comment `# No Blobs`. |
+| `device-proprietary-files.txt` | Blob list consumed by `extract-files.sh`; this tree lists the Samsung RIL libraries and Diag configuration files. |
 | `extract-files.sh` | Extraction entry point: sources `tools/extract-utils/extract_utils.sh`, accepts an optional expanded-ROM path or defaults to `adb`, runs `extract` for this tree's blob lists, then chains to `vendor/samsung/milletlte-common/extract-files.sh` and finally `setup-makefiles.sh`. |
 | `setup-makefiles.sh` | Makefile-generation entry point: same helper and chaining, calls `write_makefiles` for each `device-proprietary-files*.txt`. |
 | `sepolicy/` | `sepolicy.mk` adds `device/samsung/milletlte/sepolicy/common` to `BOARD_SEPOLICY_DIRS`; `file_contexts` labels the IR service executable; `hal_ir_default.te` permits writes to `sysfs_sec_ir`. |
@@ -50,7 +50,7 @@ This document describes how the files in this repository participate in a Evolut
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذا المستودع في بناء Evolution X للجهاز `milletlte`. وهي تغطي فقط ما هو موجود في هذا المستودع؛ ف النواة ومستودع المورد موثّقة في مستودعيهما الخاصين.
+تصف هذه الوثيقة كيفية مشاركة ملفات هذا المستودع في بناء ArrowOS 11 للجهاز `milletlte`. وهي تغطي فقط ما هو موجود في هذا المستودع؛ ف النواة ومستودع المورد موثّقة في مستودعيهما الخاصين.
 
 ## مكوّنات المستودع
 
@@ -59,10 +59,10 @@ This document describes how the files in this repository participate in a Evolut
 | `AndroidProducts.mk` | يسجّل خيارات lunch وهي `arrow_milletlte-user` و`-userdebug` و`-eng` عبر `COMMON_LUNCH_CHOICES`. |
 | `BoardConfig.mk` | تهيئة على مستوى اللوحة: يتضمّن `device/samsung/milletlte-common/BoardConfigCommon.mk`، ويضبط `TARGET_OTA_ASSERT_DEVICE`، ويختار defconfig النواة، ويتضمّن sepolicy المحلي، ويرث `vendor/samsung/milletlte/BoardConfigVendor.mk`. |
 | `device.mk` | محتويات المنتج: يضيف حزمة IR HAL وملف الإذن، وتراكب الجهاز، ونطاق Soong، ويرث `vendor/samsung/milletlte/milletlte-vendor.mk` و`device/samsung/milletlte-common/millet.mk`. |
-| `arrow_milletlte.mk` | تعريف منتج Evolution X: يرث `common_full_tablet.mk`، ويضبط `PRODUCT_DEVICE := milletlte` و`PRODUCT_NAME := arrow_milletlte` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
+| `arrow_milletlte.mk` | تعريف منتج ArrowOS 11: يرث `common_full_tablet.mk`، ويضبط `PRODUCT_DEVICE := milletlte` و`PRODUCT_NAME := arrow_milletlte` و`PRODUCT_GMS_CLIENTID_BASE := android-samsung`. |
 | `full_milletlte.mk` | تعريف المنتج الكامل: يرث `full_base_telephony.mk` و`device.mk`، ويضبط `PRODUCT_NAME := full_milletlte` و`PRODUCT_MODEL := SM-T335`. |
 | `manifest.xml` | بيان HIDL يصرّح عن `android.hardware.ir@1.0` بالإصدار 1.0 والواجهة `IConsumerIr` والنسخة `default` وناقل `hwbinder`. يُشار إليه من `BoardConfig.mk` عبر `DEVICE_MANIFEST_FILE`. |
-| `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ وتحتوي هذه الشجرة على التعليق `# No Blobs` فقط. |
+| `device-proprietary-files.txt` | قائمة blobs يستهلكها `extract-files.sh`؛ وتسرد هذه الشجرة مكتبات Samsung RIL وملفات تهيئة Diag. |
 | `extract-files.sh` | نقطة الاستخراج: تستدعي `tools/extract-utils/extract_utils.sh`، وتقبل مسار ROM مفكوكًا اختياريًا أو تعتمد `adb`، وتشغّل `extract` لقوائم blobs هذه الشجرة، ثم تتصل بـ `vendor/samsung/milletlte-common/extract-files.sh` وأخيرًا `setup-makefiles.sh`. |
 | `setup-makefiles.sh` | نقطة توليد ملفات makefiles: نفس الأداة المساعدة ونفس التسلسل، ويستدعي `write_makefiles` لكل ملف `device-proprietary-files*.txt`. |
 | `sepolicy/` | يضيف `sepolicy.mk` المسار `device/samsung/milletlte/sepolicy/common` إلى `BOARD_SEPOLICY_DIRS`؛ ويضع `file_contexts` تسمية لملف تنفيذ خدمة IR؛ ويسمح `hal_ir_default.te` بالكتابة على `sysfs_sec_ir`. |

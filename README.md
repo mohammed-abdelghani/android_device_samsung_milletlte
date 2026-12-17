@@ -13,7 +13,7 @@ Device tree for the Samsung Galaxy Tab 4 8.0 LTE (milletlte) running ArrowOS 11.
 
 ## Overview
 
-This repository is the ArrowOS 11 (Android 10) device tree for the Samsung Galaxy Tab 4 8.0 LTE, internally named `milletlte` (model SM-T335, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build a `arrow_milletlte` target inside a synced ArrowOS 11 source tree.
+This repository is the ArrowOS 11 (Android 11) device tree for the Samsung Galaxy Tab 4 8.0 LTE, internally named `milletlte` (model SM-T335, Qualcomm Snapdragon 400 / MSM8226). It provides the BoardConfig, product makefiles, device overlays, SELinux policy additions, and the IR blaster HIDL manifest required to build an `arrow_milletlte` target inside a synced ArrowOS 11 source tree.
 
 The tree is intentionally narrow: it supports only the LTE tablet variant. Telephony, SMS and voice-call features are enabled in the device overlays for the LTE variant, and all proprietary blobs are expected to come from the companion `android_device_samsung_milletlte-common` and `android_vendor_samsung_milletlte` repositories rather than this repository.
 
@@ -74,7 +74,7 @@ android_device_samsung_milletlte/
 ├── arrow_milletlte.mk     # ArrowOS 11 product definition (PRODUCT_NAME/DEVICE)
 ├── full_milletlte.mk        # full product definition (PRODUCT_MODEL SM-T335)
 ├── manifest.xml              # HIDL manifest: android.hardware.ir 1.0
-├── device-proprietary-files.txt  # blob list for this tree ("# No Blobs")
+├── device-proprietary-files.txt  # blob list for this tree (Samsung RIL libs + Diag configs)
 ├── extract-files.sh          # blob extraction entry point (chains to milletlte-common)
 ├── setup-makefiles.sh        # vendor makefile generation entry point
 ├── sepolicy/                 # SELinux policy additions for the IR service
@@ -178,7 +178,7 @@ ArrowOS 11 project and the CyanogenMod/AOSP heritage noted in file headers; Sams
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ------------------------------ | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ من r00 إلى r05) | `arch/arm/configs/arrow_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
+| milletlte / SM-T335 (‏Tab 4 8.0 LTE) | Qualcomm Snapdragon 400 (MSM8226) | ARM | `arch/arm/boot/dts/msm8226/msm8926-sec-milletlte-r00.dts` (‏متغيرات SKU‏ من r00 إلى r04) | `arch/arm/configs/arrow_milletlte_defconfig` | غير موثّق في هذا المستودع | eMMC (‏وفق مواصفات الجهاز؛ لم يُعَد التحقق) | لا — الشجرة الكاملة غير متوفرة | لا — لا يوجد هدف محاكاة | لم يُختبر على عتاد فعلي |
 
 ## البدء السريع
 
@@ -204,7 +204,7 @@ android_device_samsung_milletlte/
 ├── arrow_milletlte.mk     # تعريف منتج ArrowOS 11 (‏PRODUCT_NAME/DEVICE)
 ├── full_milletlte.mk        # تعريف المنتج الكامل (‏PRODUCT_MODEL SM-T335)
 ├── manifest.xml              # بيان HIDL: ‏android.hardware.ir 1.0
-├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة ("# No Blobs")
+├── device-proprietary-files.txt  # قائمة blobs لهذا الشجرة (‏مكتبات RIL وتهيئات Diag)
 ├── extract-files.sh          # نقطة استخراج الملفات الثنائية (تتصل بـ milletlte-common)
 ├── setup-makefiles.sh        # نقطة توليد ملفات makefiles للمورد
 ├── sepolicy/                 # إضافات سياسة SELinux لخدمة IR
