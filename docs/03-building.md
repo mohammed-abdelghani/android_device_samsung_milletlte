@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Evolution X (Android 10) source tree.
+- A synced ArrowOS 10 (Android 10) source tree.
 - This repository checked out at `device/samsung/milletlte`.
 - The companion repositories: `device/samsung/milletlte-common`, `android_kernel_samsung_milletlte` at `kernel/`, and the manifest repository wiring the rest.
 - An ARM cross toolchain for the kernel build (the kernel repository documents `arm-linux-androideabi-4.9`).
@@ -15,7 +15,7 @@
 
 ## Placing the repositories
 
-The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the Evolution X tree:
+The scripts in this repository resolve the source-tree root as three directories above the repository (`MY_DIR/../../..`). Expected layout inside the ArrowOS 10 tree:
 
 ```
 device/samsung/milletlte/          <- this repository
@@ -34,7 +34,7 @@ Run from `device/samsung/milletlte` inside the source tree:
 ./extract-files.sh /path/to/expanded/rom   # or point at an expanded ROM directory
 ```
 
-The script sources `tools/extract-utils/extract_utils.sh` from the Evolution X tree, extracts this tree's blob lists (currently none), delegates to the `milletlte-common` extractor, and finishes by regenerating vendor makefiles. When run outside a Evolution X tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
+The script sources `tools/extract-utils/extract_utils.sh` from the ArrowOS 10 tree, extracts this tree's blob list (Samsung RIL libraries and Diag configuration files), delegates to the `milletlte-common` extractor, and finishes by regenerating vendor makefiles. When run outside an ArrowOS 10 tree it exits with status 1 and prints `Unable to find helper script` — this behavior was verified in this repository.
 
 ## Generating vendor makefiles without a device
 
@@ -62,7 +62,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced Evolution X tree | Run from `device/samsung/milletlte` inside the tree |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | Script run outside a synced ArrowOS 10 tree | Run from `device/samsung/milletlte` inside the tree |
 | Missing `vendor/samsung/milletlte/BoardConfigVendor.mk` at build time | `setup-makefiles.sh` not run after extraction | Run `./setup-makefiles.sh` |
 | Build cannot find kernel defconfig | Kernel repository not at `kernel/` or defconfig name mismatch in `BoardConfig.mk` | Check `TARGET_KERNEL_CONFIG` against `arch/arm/configs/` in the kernel repo |
 
@@ -76,7 +76,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر Evolution X (أندرويد 11) متزامَنة.
+- شجرة مصدر ArrowOS 10 (أندرويد 10) متزامَنة.
 - هذا المستودع مسحوبًا في المسار `device/samsung/milletlte`.
 - المستودعات المرافقة: `device/samsung/milletlte-common`، و`android_kernel_samsung_milletlte` في المسار `kernel/`، ومستودع الـ manifest الذي يربط الباقي.
 - سلسلة أدوات عرضية (cross toolchain) لمعمارية ARM لبناء النواة (يوثّق مستودع النواة الإصدار `arm-linux-androideabi-4.9`).
@@ -84,7 +84,7 @@ scripts/check-docs.sh                         # documentation consistency
 
 ## مواضع المستودعات
 
-تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة Evolution X:
+تحسب السكربتات في هذا المستودع جذر شجرة المصدر على أنه ثلاثة مستويات فوق المستودع (`MY_DIR/../../..`). التخطيط المتوقع داخل شجرة ArrowOS 10:
 
 ```
 device/samsung/milletlte/          <- هذا المستودع
@@ -103,7 +103,7 @@ vendor/samsung/milletlte-common/   <- تُولَّد عبر سكربتات ال�
 ./extract-files.sh /path/to/expanded/rom   # أو وجّه إلى مجلد ROM مفكوك
 ```
 
-يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة Evolution X، ويستخرج قوائم blobs هذه الشجرة (وهي فارغة حاليًا)، ويفوّض إلى مستخرج `milletlte-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة Evolution X يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
+يستدعي السكربت الأداة `tools/extract-utils/extract_utils.sh` من شجرة ArrowOS 10، ويستخرج قائمة blobs هذه الشجرة (‏مكتبات Samsung RIL وملفات تهيئة Diag)، ويفوّض إلى مستخرج `milletlte-common`، ويختم بإعادة توليد ملفات makefiles الخاصة بالمورد. وعند تشغيله خارج شجرة ArrowOS 10 يخرج بالرمز 1 ويطبع `Unable to find helper script` — وقد تم التحقق من هذا السلوك في هذا المستودع.
 
 ## توليد ملفات makefiles للمورد دون جهاز
 
@@ -131,7 +131,7 @@ scripts/check-docs.sh                         # اتساق الوثائق
 
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
-| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة Evolution X متزامَنة | شغّله من `device/samsung/milletlte` داخل الشجرة |
+| `Unable to find helper script at .../tools/extract-utils/extract_utils.sh` | تشغيل السكربت خارج شجرة ArrowOS 10 متزامَنة | شغّله من `device/samsung/milletlte` داخل الشجرة |
 | غياب `vendor/samsung/milletlte/BoardConfigVendor.mk` وقت البناء | لم يُشغَّل `setup-makefiles.sh` بعد الاستخراج | شغّل `./setup-makefiles.sh` |
 | فشل إيجاد defconfig النواة أثناء البناء | مستودع النواة ليس في `kernel/` أو اختلاف اسم defconfig في `BoardConfig.mk` | طابق `TARGET_KERNEL_CONFIG` مع `arch/arm/configs/` في مستودع النواة |
 
